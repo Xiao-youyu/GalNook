@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="GalNook.Ui.FavoritesView">
+  <Grid RowDefinitions="Auto,*">
+    <TextBlock Text="收藏" Classes="title" Margin="0,0,0,14"/>
+    <ScrollViewer Grid.Row="1">
+      <StackPanel>
+        <TextBlock x:Name="StatusText" Classes="muted" Margin="2,4,0,12" TextWrapping="Wrap" HorizontalAlignment="Center"/>
+        <WrapPanel x:Name="WorksPanel"/>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

@@ -1,0 +1,84 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="GalNook.Ui.DetailView">
+  <Grid RowDefinitions="Auto,*">
+    <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,14">
+      <Button x:Name="BackBtn" Classes="link" Click="OnBack">
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Text="&#xE72B;" FontFamily="{StaticResource IconFont}" FontSize="14" VerticalAlignment="Center"/>
+          <TextBlock Text="返回" VerticalAlignment="Center"/>
+        </StackPanel>
+      </Button>
+      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10">
+        <Button x:Name="FavBtn" Classes="tonal" Click="OnFav">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <TextBlock x:Name="FavIcon" Text="&#xE734;" FontFamily="{StaticResource IconFont}" FontSize="14" VerticalAlignment="Center"/>
+            <TextBlock x:Name="FavLabel" Text="收藏" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <Button x:Name="PushBtn" Classes="tonal" Click="OnPush">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <TextBlock Text="&#xE72C;" FontFamily="{StaticResource IconFont}" FontSize="14" VerticalAlignment="Center"/>
+            <TextBlock Text="推送到设备" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <Button x:Name="LinesBtn" Classes="accent" Click="OnLines">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <TextBlock Text="&#xE8A7;" FontFamily="{StaticResource IconFont}" FontSize="14" VerticalAlignment="Center"/>
+            <TextBlock Text="获取线路" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </Grid>
+    <Grid Grid.Row="1" ColumnDefinitions="280,*">
+      <ScrollViewer>
+        <StackPanel Margin="0,0,14,0">
+          <Border x:Name="CoverBorder" CornerRadius="16" ClipToBounds="True" Height="400" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource OutlineBrush}" BorderThickness="1">
+            <Image x:Name="Cover"/>
+          </Border>
+          <Border x:Name="RatingCard" Classes="card" Margin="0,14,0,0" IsVisible="False">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <TextBlock x:Name="RatingText" FontSize="24" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" VerticalAlignment="Center"/>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="RatingSub" FontSize="11" Classes="muted"/>
+                <TextBlock x:Name="RatingScale" FontSize="11" Classes="muted"/>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <TextBlock x:Name="MetaText" Margin="2,14,0,0" TextWrapping="Wrap" Classes="muted"/>
+        </StackPanel>
+      </ScrollViewer>
+      <Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="6,0,0,0">
+        <StackPanel>
+          <TextBlock x:Name="TitleText" FontSize="21" FontWeight="Bold" TextWrapping="Wrap"/>
+          <TextBlock x:Name="TitleAlt" FontSize="13" Classes="muted" Margin="0,4,0,0" TextWrapping="Wrap"/>
+        </StackPanel>
+        <TabControl Grid.Row="1" Margin="0,14,0,0" x:Name="Tabs">
+          <TabItem Header="概览">
+            <ScrollViewer>
+              <StackPanel x:Name="OverviewPanel" Margin="0,14,0,20"/>
+            </ScrollViewer>
+          </TabItem>
+          <TabItem Header="角色">
+            <ScrollViewer>
+              <StackPanel>
+                <TextBlock x:Name="CharStatus" Margin="0,14,0,6" Classes="muted"/>
+                <WrapPanel x:Name="CharPanel" Margin="0,0,0,24"/>
+              </StackPanel>
+            </ScrollViewer>
+          </TabItem>
+          <TabItem Header="画廊">
+            <ScrollViewer>
+              <StackPanel x:Name="GalleryPanel" Margin="0,14,0,20"/>
+            </ScrollViewer>
+          </TabItem>
+          <TabItem Header="攻略">
+            <ScrollViewer>
+              <StackPanel x:Name="WalkPanel" Margin="0,14,0,20"/>
+            </ScrollViewer>
+          </TabItem>
+        </TabControl>
+      </Grid>
+    </Grid>
+  </Grid>
+</UserControl>

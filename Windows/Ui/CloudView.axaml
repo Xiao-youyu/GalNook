@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
+             x:Class="GalNook.Ui.CloudView">
+  <Border Margin="20" Padding="24" CornerRadius="14" Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+          BorderBrush="#33000000" BorderThickness="1">
+    <StackPanel MaxWidth="820">
+      <TextBlock Text="云文件" FontSize="22" FontWeight="SemiBold"/>
+      <TextBlock x:Name="StatusText" Margin="0,6,0,0" Foreground="Gray" TextWrapping="Wrap"
+                 Text="登录后可与手机版共用同一批云文件：上传的资源、生成的口令、收藏空间互通。"/>
+      <StackPanel x:Name="AuthPanel" Margin="0,16,0,0" Spacing="10">
+        <TextBox x:Name="EmailBox" Watermark="邮箱"/>
+        <TextBox x:Name="PasswordBox" Watermark="密码（至少 6 位）"/>
+        <TextBox x:Name="NicknameBox" Watermark="昵称（注册用，可留空）"/>
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <Button x:Name="SignInBtn" Content="登录"/>
+          <Button x:Name="SignUpBtn" Content="注册"/>
+        </StackPanel>
+      </StackPanel>
+      <StackPanel x:Name="UserPanel" IsVisible="False" Margin="0,16,0,0" Spacing="12">
+        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <TextBlock x:Name="UserText" VerticalAlignment="Center"/>
+          <Button x:Name="RefreshBtn" Content="刷新列表"/>
+          <Button x:Name="UploadBtn" Content="上传文件"/>
+          <Button x:Name="SignOutBtn" Content="退出登录"/>
+        </StackPanel>
+        <ProgressBar x:Name="UploadBar" Height="4" IsVisible="False" Minimum="0" Maximum="1"/>
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <TextBox x:Name="CodeBox" Width="320" Watermark="粘贴口令或分享文本（GNSHARE-…）"/>
+          <Button x:Name="RedeemBtn" Content="口令下载"/>
+        </StackPanel>
+        <ItemsControl x:Name="FileList" Margin="0,4,0,0"/>
+      </StackPanel>
+      <TextBlock x:Name="ErrText" Margin="0,12,0,0" Foreground="Firebrick" TextWrapping="Wrap" IsVisible="False"/>
+    </StackPanel>
+  </Border>
+</UserControl>

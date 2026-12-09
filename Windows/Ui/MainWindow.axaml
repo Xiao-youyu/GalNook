@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="GalNook.Ui.MainWindow"
+        Title="GalNook"
+        Width="1160" Height="760" MinWidth="900" MinHeight="600"
+        Background="{StaticResource BgBrush}"
+        Icon="avares://GalNook/Assets/icon.png"
+        WindowStartupLocation="CenterScreen"
+        ExtendClientAreaToDecorationsHint="False">
+  <Grid>
+    <Grid ColumnDefinitions="190,*">
+    <Border Background="{StaticResource SurfaceLowBrush}" BorderBrush="{StaticResource OutlineBrush}" BorderThickness="0,0,1,0">
+      <DockPanel Margin="14,18,14,16">
+        <StackPanel DockPanel.Dock="Top">
+          <StackPanel Orientation="Horizontal" Spacing="10" Margin="6,0,0,4">
+            <Image Source="avares://GalNook/Assets/icon.png" Width="30" Height="30"/>
+            <TextBlock Text="GalNook" FontSize="19" FontWeight="Bold" VerticalAlignment="Center"/>
+          </StackPanel>
+          <TextBlock Text="Galgame 作品库" FontSize="11" Classes="muted" Margin="8,0,0,20"/>
+        </StackPanel>
+        <StackPanel x:Name="NavPanel" Spacing="4"/>
+        
+      </DockPanel>
+    </Border>
+    <Grid Grid.Column="1" x:Name="Host" Margin="22,18,22,16"/>
+    </Grid>
+    <Panel x:Name="OverlayHost" IsVisible="False">
+      <Border Background="#88000000"/>
+      <ContentControl x:Name="OverlaySlot" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Panel>
+  </Grid>
+</Window>
